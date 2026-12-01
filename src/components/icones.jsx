@@ -1,39 +1,56 @@
+import { Link } from "react-router";
 import styled from "styled-components";
+import blusaIcon from "../assets/blusa.png";
+import calcaIcon from "../assets/calca.png";
+import boneIcon from "../assets/bone.png";
+import foneIcon from "../assets/fone.png";
+import tenisIcon from "../assets/tenis.png";
 
-// 1. CONTAINER PRINCIPAL DA SEÇÃO
 const CategoriesSection = styled.section`
   padding: 40px 80px;
-  background-color: var(--light-gray-3); /* #F5F5F5 */
+  background-color: var(--light-gray-3);
   font-family: 'Inter', sans-serif;
-  text-align: center; /* Centraliza o título da seção */
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    padding: 32px 20px;
+  }
 `;
 
-// 2. TÍTULO CENTRALIZADO
 const SectionTitle = styled.h3`
   font-size: 24px;
   font-weight: 700;
-  color: var(--dark-gray-2); /* #474747 */
-  margin-bottom: 40px;
+  color: var(--dark-gray-2);
+  margin: 0 0 32px 0;
+
+  @media (max-width: 768px) {
+    font-size: 18px;
+    margin-bottom: 24px;
+  }
 `;
 
-// 3. CONTAINER DOS ÍCONES (Alinhados lado a lado no centro)
 const IconsGrid = styled.div`
   display: flex;
   justify-content: center;
-  gap: 48px; /* Espaçamento generoso entre os círculos */
+  gap: 48px;
   width: 100%;
-  flex-wrap: wrap; /* Permite quebrar linha em telas menores */
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    gap: 20px;
+  }
 `;
 
-// 4. ITEM INDIVIDUAL (Círculo + Texto)
-const CategoryItem = styled.div`
+const CategoryItem = styled(Link)`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px; /* Espaço entre o círculo e o texto embaixo */
+  gap: 12px;
+  text-decoration: none;
   cursor: pointer;
 
-  /* Círculo Branco com Sombra */
   .icon-circle {
     width: 104px;
     height: 104px;
@@ -42,45 +59,52 @@ const CategoryItem = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.05); /* Sombra bem suave */
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.05);
     transition: transform 0.2s, box-shadow 0.2s;
 
     img {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       object-fit: contain;
+    }
+
+    @media (max-width: 768px) {
+      width: 80px;
+      height: 80px;
+
+      img {
+        width: 34px;
+        height: 34px;
+      }
     }
   }
 
-  /* Texto embaixo do ícone */
   span {
     font-size: 14px;
     font-weight: 700;
-    color: var(--dark-gray-2); /* #474747 */
+    color: var(--dark-gray-2);
     transition: color 0.2s;
   }
 
-  /* 🔥 Efeito de Hover: Quando o mouse passa no item, o círculo sobe e o texto fica rosa */
   &:hover {
     .icon-circle {
       transform: translateY(-5px);
-      box-shadow: 0px 8px 20px rgba(201, 32, 113, 0.15); /* Sombra levemente rosa */
+      box-shadow: 0px 8px 20px rgba(201, 32, 113, 0.15);
     }
-    
+
     span {
-      color: var(--primary); /* Muda o texto para o rosa #C92071 */
+      color: var(--primary);
     }
   }
 `;
 
 const Icones = () => {
-  // Lista de dados para renderizar os ícones dinamicamente e deixar o código limpo
   const categories = [
-    { id: 1, name: "Camisetas", icon: "src/assets/blusa.png" },
-    { id: 2, name: "Calças", icon: "src/assets/calca.png" },
-    { id: 3, name: "Bonés", icon: "src/assets/bone.png" },
-    { id: 4, name: "Headphones", icon: "src/assets/fone.png" },
-    { id: 5, name: "Tênis", icon: "src/assets/tenis.png" },
+    { id: 1, name: "Camisetas", icon: blusaIcon, filter: "Camiseta" },
+    { id: 2, name: "Calças", icon: calcaIcon, filter: "Calça" },
+    { id: 3, name: "Bonés", icon: boneIcon, filter: "Boné" },
+    { id: 4, name: "Headphones", icon: foneIcon, filter: "Headphone" },
+    { id: 5, name: "Tênis", icon: tenisIcon, filter: "Tênis" },
   ];
 
   return (
@@ -89,7 +113,7 @@ const Icones = () => {
 
       <IconsGrid>
         {categories.map((category) => (
-          <CategoryItem key={category.id}>
+          <CategoryItem key={category.id} to={`/produtos?filter=${encodeURIComponent(category.filter)}`}>
             <div className="icon-circle">
               <img src={category.icon} alt={category.name} />
             </div>

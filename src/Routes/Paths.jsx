@@ -4,27 +4,32 @@ import ProductViewPage from "../Pages/ProductViewPage";
 import PageLayout from "../layouts/PageLayout";
 import NotFound from "../Pages/NotFound";
 import ProductListingPage from "../Pages/ProductListingPage";
+import CategoriesPage from "../Pages/CategoriesPage";
+import RegisterPage from "../Pages/RegisterPage";
+import LoginPage from "../Pages/LoginPage";
+import { CartProvider } from "../contexts/CartContext";
+import CartDrawer from "../components/CartDrawer";
 
 const Paths = () => {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<PageLayout />}>
-          <Route index element={<Home />} />
+    <CartProvider>
+      <BrowserRouter>
+        <CartDrawer />
+        <Routes>
+          <Route path="/" element={<PageLayout />}>
+            <Route index element={<Home />} />
+            <Route path="/produtos" element={<ProductListingPage />} />
+            <Route path="/categorias" element={<CategoriesPage />} />
+            <Route path="/product/:id" element={<ProductViewPage />} />
+            <Route path="/produto/:id" element={<ProductViewPage />} />
+            <Route path="/cadastrese" element={<RegisterPage />} />
+            <Route path="/entrar" element={<LoginPage />} />
+          </Route>
           
-          {/* Tela com barra lateral de filtros e grade de 3 colunas */}
-          <Route path="/Categorias" element={<ProductViewPage />} />
-          
-          {/* Tela de detalhes do produto (Galeria + Tamanhos/Cores) */}
-          <Route path="/Produtos" element={<ProductListingPage />} />
-          
-          {/* Rota dinâmica pronta para cliques nos cards e futura API */}
-          <Route path="/produto/:id" element={<ProductListingPage />} />
-        </Route>
-        
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </BrowserRouter>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </CartProvider>
   );
 };
 

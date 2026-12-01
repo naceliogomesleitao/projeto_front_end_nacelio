@@ -1,33 +1,45 @@
+import { Link } from "react-router";
 import styled from "styled-components";
 
-//CONTAINER PRINCIPAL
 const SectionContainer = styled.section`
   padding: 40px 100px;
-  background-color: var(--light-gray-3); /* #F5F5F5 - Fundo levemente acinzentado */
+  background-color: var(--light-gray-3);
   font-family: 'Inter', sans-serif;
   text-align: left;
+  width: 100%;
+  box-sizing: border-box;
+
+  @media (max-width: 900px) {
+    padding: 32px 20px;
+  }
 `;
 
-// TÍTULO
 const SectionTitle = styled.h2`
   font-size: 24px;
   font-weight: 700;
-  color: var(--dark-gray-2); /* #474747 */
-  margin-bottom: 20px;
+  color: var(--dark-gray-2);
+  margin: 0 0 20px 0;
+
+  @media (max-width: 900px) {
+    font-size: 18px;
+  }
 `;
 
-// GRID/FLEX CONTAINER DOS CARDS
 const CardsGrid = styled.div`
   display: flex;
   justify-content: space-between;
   gap: 24px;
   width: 100%;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    gap: 16px;
+  }
 `;
 
-// 4. O CARD INDIVIDUAL
 const Card = styled.div`
   flex: 1;
-  background-color: #D8E3F2; /* Tom azulado suave de fundo do card */
+  background-color: #D8E3F2;
   border-radius: 8px;
   padding: 24px;
   display: flex;
@@ -35,21 +47,25 @@ const Card = styled.div`
   align-items: flex-end;
   position: relative;
   overflow: hidden;
-  height: 250px;
+  min-height: 230px;
   box-sizing: border-box;
+
+  @media (max-width: 900px) {
+    min-height: 210px;
+  }
 `;
 
-// 5. CONTEÚDO DO CARD (Texto, Badge e Botão)
 const CardContent = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  z-index: 2; /* Garante que o texto fique acima da imagem se elas cruzarem */
+  z-index: 2;
   height: 100%;
+  min-height: 180px;
   justify-content: space-between;
 
   .badge {
-    background-color: #E7FF86; /* Amarelo limão do 30% OFF */
+    background-color: #E7FF86;
     color: var(--dark-gray);
     font-size: 12px;
     font-weight: 700;
@@ -58,19 +74,11 @@ const CardContent = styled.div`
     text-transform: uppercase;
   }
 
-  h3 {
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--dark-gray); /* #1F1F1F */
-    margin: 15px 0;
-    line-height: 1.2;
-    max-width: 160px;
-  }
-
   .btn-buy {
+    display: inline-block;
     background-color: var(--white);
-    color: var(--primary); /* #C92071 */
-    border: none;
+    color: var(--primary);
+    text-decoration: none;
     border-radius: 8px;
     padding: 12px 30px;
     font-size: 14px;
@@ -84,48 +92,44 @@ const CardContent = styled.div`
   }
 `;
 
-//IMAGEM DO CARD
 const CardImage = styled.img`
   position: absolute;
   right: 0;
   bottom: 0;
-  height: 70%;
+  height: 85%;
+  max-width: 75%;
   object-fit: contain;
   z-index: 1;
 `;
 
-// Componente Principal
 const Destaques = () => {
   return (
     <SectionContainer>
       <SectionTitle>Coleções em destaque</SectionTitle>
       
       <CardsGrid>
-        {/* CARD 1: Supreme */}
         <Card>
           <CardContent>
             <span className="badge">30% OFF</span>
-            <button className="btn-buy">Comprar</button>
+            <Link to="/produtos" className="btn-buy">Comprar</Link>
           </CardContent>
-          <CardImage src="public/collection-1.png" />
+          <CardImage src="/collection-1.png" alt="Coleção Supreme" />
         </Card>
 
-        {/* CARD 2: Adidas */}
         <Card>
           <CardContent>
             <span className="badge">30% OFF</span>
-            <button className="btn-buy">Comprar</button>
+            <Link to="/produtos" className="btn-buy">Comprar</Link>
           </CardContent>
-          <CardImage src="public/collection-2.png" />
+          <CardImage src="/collection-2.png" alt="Coleção Adidas" />
         </Card>
 
-        {/* CARD 3: Beats */}
         <Card>
           <CardContent>
             <span className="badge">30% OFF</span>
-            <button className="btn-buy">Comprar</button>
+            <Link to="/produtos" className="btn-buy">Comprar</Link>
           </CardContent>
-          <CardImage src="public/collection-3.png" />
+          <CardImage src="/collection-3.png" alt="Coleção Beats" />
         </Card>
       </CardsGrid>
     </SectionContainer>

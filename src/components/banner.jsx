@@ -1,9 +1,9 @@
+import { Link } from "react-router";
 import styled from "styled-components";
 
-// CARROSSEL (Fundo acinzentado suave)
 const HeroContainer = styled.section`
   background-color: var(--light-gray-3); /* #F5F5F5 */
-  padding: 80px 100px;
+  padding: 80px 100px 100px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -12,21 +12,40 @@ const HeroContainer = styled.section`
   font-family: 'Inter', sans-serif;
   text-align: left;
   overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+
+  @media (max-width: 900px) {
+    flex-direction: column-reverse;
+    padding: 32px 24px 64px;
+    text-align: center;
+    gap: 24px;
+  }
 `;
 
-// TEXTOS E BOTÃO
 const ContentSide = styled.div`
   max-width: 510px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 20px;
   z-index: 2;
 
+  @media (max-width: 900px) {
+    align-items: center;
+    gap: 16px;
+  }
+
   .subtitle {
-    color: var(--warning); /* #F6AA1C - Laranja/Amarelo */
+    color: var(--warning); /* #F6AA1C */
     font-size: 16px;
     font-weight: 700;
     margin: 0;
+
+    @media (max-width: 900px) {
+      color: var(--primary);
+      font-size: 14px;
+    }
   }
 
   h1 {
@@ -42,6 +61,11 @@ const ContentSide = styled.div`
       align-items: center;
       gap: 10px;
     }
+
+    @media (max-width: 900px) {
+      font-size: 36px;
+      letter-spacing: -0.5px;
+    }
   }
 
   .description {
@@ -49,48 +73,61 @@ const ContentSide = styled.div`
     font-size: 18px;
     line-height: 1.6;
     margin: 0;
+
+    @media (max-width: 900px) {
+      font-size: 14px;
+    }
   }
 
   .btn-offers {
+    display: inline-block;
     background-color: var(--primary); /* #C92071 */
     color: var(--white);
-    border: none;
+    text-decoration: none;
     border-radius: 8px;
     padding: 16px 40px;
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
-    align-self: flex-start; /* Impede o botão de esticar até o final */
+    align-self: flex-start;
     transition: background-color 0.2s, transform 0.2s;
 
     &:hover {
-      background-color: var(--tertiary); /* Rosa mais escuro */
+      background-color: var(--tertiary);
       transform: translateY(-2px);
+    }
+
+    @media (max-width: 900px) {
+      align-self: stretch;
+      text-align: center;
+      padding: 14px 24px;
     }
   }
 `;
 
-// IMAGEM DO TÊNIS 
 const ImageSide = styled.div`
   flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
+  width: 100%;
 
-  /* Imagem do tênis  */
   .tenis-img {
     max-width: 100%;
+    max-height: 420px;
     height: auto;
     object-fit: contain;
 
+    @media (max-width: 900px) {
+      max-height: 240px;
+    }
   }
 `;
 
-// Pontinhos embaixo
 const Pontinhos = styled.div`
   position: absolute;
-  bottom: 30px;
+  bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -100,12 +137,12 @@ const Pontinhos = styled.div`
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background-color: #CCCCCC; /* var(--light-gray-2) */
+    background-color: #CCCCCC;
     cursor: pointer;
     transition: background-color 0.2s;
 
     &.active {
-      background-color: var(--primary); /* O pontinho rosa ativo */
+      background-color: var(--primary);
     }
   }
 `;
@@ -113,7 +150,6 @@ const Pontinhos = styled.div`
 const Banner = () => {
   return (
     <HeroContainer>
-      {/* CONTEÚDO DA ESQUERDA */}
       <ContentSide>
         <p className="subtitle">Melhores ofertas personalizadas</p>
         <h1>
@@ -121,17 +157,15 @@ const Banner = () => {
           estoque Nike <span>🔥</span>
         </h1>
         <p className="description">
-          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Maxime, explicabo consequuntur doloremque aspernatur 
+          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Maxime, explicabo consequuntur doloremque aspernatur
         </p>
-        <button className="btn-offers">Ver Ofertas</button>
+        <Link to="/produtos" className="btn-offers">Ver Ofertas</Link>
       </ContentSide>
 
-      {/* IMAGEM DA DIREITA */}
       <ImageSide>
-           <img src="public/produc-image-5.jpeg" alt="Nike Air Force Red" className="tenis-img" />
+        <img src="/produc-image-5.jpeg" alt="Nike Air Force Red" className="tenis-img" />
       </ImageSide>
 
-      {/* PONTINHOS DE NAVEGAÇÃO DO SLIDE */}
       <Pontinhos>
         <span className="dot active"></span>
         <span className="dot"></span>

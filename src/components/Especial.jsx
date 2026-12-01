@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import styled from "styled-components";
 
 const SpecialOfferSection = styled.section`
@@ -8,10 +9,14 @@ const SpecialOfferSection = styled.section`
   background-color: var(--white);
   font-family: 'Inter', sans-serif;
   gap: 60px;
+  box-sizing: border-box;
+  width: 100%;
 
   @media (max-width: 900px) {
     flex-direction: column;
     text-align: center;
+    padding: 40px 24px;
+    gap: 32px;
   }
 `;
 
@@ -20,6 +25,7 @@ const ImageSide = styled.div`
   display: flex;
   justify-content: center;
   position: relative;
+  width: 100%;
 
   img {
     max-width: 100%;
@@ -34,6 +40,7 @@ const TextSide = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  width: 100%;
 
   @media (max-width: 900px) {
     align-items: center;
@@ -52,23 +59,34 @@ const TextSide = styled.div`
     font-size: 48px;
     font-weight: 800;
     color: var(--dark-gray-2); /* #474747 */
-    line-height: 50px;
-    margin-bottom: 20px;
+    line-height: 1.15;
+    margin: 0 0 20px 0;
+    word-break: break-word;
+
+    @media (max-width: 900px) {
+      font-size: 28px;
+    }
   }
 
   p {
     font-size: 16px;
     color: var(--dark-gray-2);
-    line-height: 28px;
-    margin-bottom: 30px;
+    line-height: 26px;
+    margin: 0 0 30px 0;
     font-weight: 400;
+
+    @media (max-width: 900px) {
+      font-size: 14px;
+      line-height: 22px;
+    }
   }
 `;
 
-const OfferButton = styled.button`
+const OfferButton = styled(Link)`
+  display: inline-block;
   background-color: var(--primary); /* #C92071 */
   color: var(--white);
-  border: none;
+  text-decoration: none;
   border-radius: 8px;
   padding: 14px 40px;
   font-size: 16px;
@@ -85,7 +103,7 @@ const Especial = () => {
   return (
     <SpecialOfferSection>
       <ImageSide>
-        <img src="public/produc-image-3.jpeg" alt="Air Jordan Edição de Colecionador" />
+        <img src="/produc-image-3.jpeg" alt="Air Jordan Edição de Colecionador" />
       </ImageSide>
 
       <TextSide>
@@ -97,7 +115,7 @@ const Especial = () => {
           ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
           aliquip ex ea commodo consequat.
         </p>
-        <OfferButton>Ver Oferta</OfferButton>
+        <OfferButton to="/produtos">Ver Oferta</OfferButton>
       </TextSide>
     </SpecialOfferSection>
   );

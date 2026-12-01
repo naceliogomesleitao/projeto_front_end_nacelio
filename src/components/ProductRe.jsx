@@ -1,5 +1,8 @@
-import { useState } from "react";
+import { useCart } from "../contexts/CartContext";
+import { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
 import styled from "styled-components";
+import { getProductById } from "../services/api";
 
 const PageContainer = styled.section`
   padding: 30px 80px 30px;
@@ -236,31 +239,57 @@ const BuyButton = styled.button`
   }
 `;
 const ProductRe = () => {
-  const productData = {
-    name: "Tênis Nike Revolution 6 Next Nature Masculino",
-    category: "Casual",
-    brand: "Nike",
-    ref: "38416711",
-    rating: "4.7",
-    reviewsCount: 90,
-    price: "219,00",
-    oldPrice: "219,00",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    sizes: Array.of(39, 40, 41, 42, 43),
-    colors: Array.of("#6FEEFF", "#FF6969", "#5E5E5E", "#6D70B7"),
-    gallery: Array.of(
-      { id: 1, image: "product-thumb-1.jpeg", bg: "#E2E3FF" },
-      { id: 2, image: "product-thumb-1.jpeg", bg: "#FFE8BC" },
-      { id: 3, image: "product-thumb-1.jpeg", bg: "#FFC0BC" },
-      { id: 4, image: "product-thumb-1.jpeg", bg: "#DEC699" },
-      { id: 5, image: "product-thumb-1.jpeg", bg: "#E8DFCF" }
-    ),
-  };
+  const { addToCart } = useCart();
+  const { id } = useParams();
+  const productId = id || 2;
+
+  const [productData, setProductData] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [selectedSize, setSelectedSize] = useState(41);
   const [selectedColor, setSelectedColor] = useState("#FF6969");
+
+  useEffect(() => {
+    async function loadProduct() {
+      try {
+        const data = await getProductById(productId);
+        const bgColors = ["#E2E3FF", "#FFE8BC", "#FFC0BC", "#DEC699", "#E8DFCF"];
+
+        const formattedGallery = data.images && data.images.length > 0
+          ? data.images.map((img, index) => ({
+              id: img.id || index,
+              image: img.path || img.content || "/product-thumb-1.jpeg",
+              bg: bgColors[index % bgColors.length]
+            }))
+          : [{ id: 1, image: "/product-thumb-1.jpeg", bg: "#E2E3FF" }];
+
+        setProductData({
+          name: data.name,
+          category: "Casual",
+          brand: "Nike",
+          ref: data.slug || data.id,
+          rating: "4.7",
+          reviewsCount: 90,
+          price: data.price_with_discount || data.price,
+          oldPrice: data.price,
+          description: data.description || "Sem descrição cadastrada.",
+          sizes:[39, 40, 41, 42, 43],
+          colors: ["#6FEEFF", "#FF6969", "#5E5E5E", "#6D70B7"],
+          gallery: formattedGallery
+        });
+      } catch (error) {
+        console.error("Erro ao carregar produto:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadProduct();
+  }, [productId]);
+
+  if (loading) return <PageContainer><p>Carregando produto...</p></PageContainer>;
+  if (!productData) return <PageContainer><p>Produto não encontrado.</p></PageContainer>;
 
   const handlePrev = () => {
     setActiveSlide((prev) =>
@@ -363,7 +392,21 @@ const ProductRe = () => {
             </div>
           </SelectorGroup>
 
-          <BuyButton>COMPRAR</BuyButton>
+         <BuyButton
+  onClick={() =>
+    addToCart({
+      id: productId,
+      name: productData.name,
+      price: productData.price,
+      image: productData.gallery.image,
+      size: selectedSize,
+      color: selectedColor,
+    })
+  }
+>
+  COMPRAR
+</BuyButton>
+
         </InfoColumn>
       </ProductMain>
     </PageContainer>

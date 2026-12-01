@@ -1,32 +1,48 @@
-//import { NavLink } from "react-router";
+import { Link } from "react-router";
 import styled from "styled-components";
+import logoFooter from "../assets/logo-footer.svg";
+import facebookIcon from "../assets/facebook.svg";
+import instagramIcon from "../assets/instagram.svg";
+import twitterIcon from "../assets/twitter.svg";
 
-// Container
 const FooterContainer = styled.footer`
-  background-color: #1f1f1f; 
+  background-color: #1f1f1f;
   padding: 60px 100px 30px 100px;
   display: flex;
   flex-direction: column;
-  gap: 0px;
   font-family: 'Inter', sans-serif;
   color: #ffffff;
+  width: 100%;
+  box-sizing: border-box;
+
+  @media (max-width: 900px) {
+    padding: 40px 24px 24px 24px;
+  }
 `;
-// Container-Colunas
+
 const FooterBlack = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   width: 100%;
   gap: 40px;
-  text-align: left;  
+  text-align: left;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    gap: 32px;
+  }
 `;
 
-// Redes Sociais
 const LogoColumn = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
   max-width: 300px;
+
+  @media (max-width: 900px) {
+    max-width: 100%;
+  }
 
   h5 {
     font-size: 14px;
@@ -34,39 +50,31 @@ const LogoColumn = styled.div`
     line-height: 24px;
     color: #ffffff;
     margin: 0;
-     &:hover {
-      opacity: 0.8;
-    }
   }
 `;
 
 const SocialIcons = styled.div`
   display: flex;
   gap: 24px;
-  
+
   img {
     height: 20px;
     cursor: pointer;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 0.75;
+    }
   }
 `;
 
-// títulos das colunas
 const NavColumn = styled.div`
-min-width: 130px;
-.cat{
-    font-size: 14px;
-    color: var(--white); 
-    text-decoration: none; 
-    cursor: pointer;
-    line-height: 24px;
-    transition: opacity 0.2s, color 0.2s;
-    display: inline-block;
+  min-width: 130px;
 
-}
   h4 {
     font-size: 16px;
     font-weight: 600;
-    margin-bottom: 24px;
+    margin: 0 0 20px 0;
     color: #ffffff;
   }
 
@@ -78,21 +86,20 @@ min-width: 130px;
     margin: 0;
     list-style: none;
   }
-// listas das colunas
-  li {
+
+  li, a {
     font-size: 14px;
     color: #ffffff;
+    text-decoration: none;
     cursor: pointer;
     line-height: 24px;
-    
+
     &:hover {
       opacity: 0.8;
     }
   }
 `;
 
-
-// Copyright
 const Hr = styled.hr`
   border: 0;
   border-top: 2px solid rgba(255, 255, 255, 0.1);
@@ -101,21 +108,17 @@ const Hr = styled.hr`
 
 const Copyright = styled.div`
   text-align: center;
-  font-size: 16px;
+  font-size: 14px;
   color: #ffffff;
-  
-
 `;
 
-//Footer
 const Footer = () => {
   return (
     <FooterContainer>
       <FooterBlack>
-        {/* Logo e ícones */}
         <LogoColumn>
           <img
-            src="src/assets/logo-footer.svg"
+            src={logoFooter}
             alt="Digital Store Logo"
             style={{ height: "44px", width: "180px" }}
           />
@@ -124,13 +127,12 @@ const Footer = () => {
             eiusmod tempor incididunt ut labore et dolore.
           </h5>
           <SocialIcons>
-            <img src="src/assets/facebook.svg" alt="Facebook" />
-            <img src="src/assets/instagram.svg" alt="Instagram" />
-            <img src="src/assets/twitter.svg" alt="Twitter" />
+            <img src={facebookIcon} alt="Facebook" />
+            <img src={instagramIcon} alt="Instagram" />
+            <img src={twitterIcon} alt="Twitter" />
           </SocialIcons>
         </LogoColumn>
 
-        {/* Colunas */}
         <NavColumn>
           <h4>Informação</h4>
           <ul>
@@ -139,19 +141,18 @@ const Footer = () => {
             <li>Wishlist</li>
             <li>Blog</li>
             <li>Trabalhe conosco</li>
-            <li>Meus Pedidos</li>
+            <li><Link to="/meus-pedidos">Meus Pedidos</Link></li>
           </ul>
         </NavColumn>
 
         <NavColumn>
           <h4>Categorias</h4>
           <ul>
-            {/*<li><NavLink className="cat">Camisetas</NavLink></li>*/}
-            <li>Camisetas</li>
-            <li>Calças</li>
-            <li>Bonés</li>
-            <li>Headphones</li>
-            <li>Tênis</li>
+            <li><Link to="/produtos?filter=Camiseta">Camisetas</Link></li>
+            <li><Link to="/produtos?filter=Calça">Calças</Link></li>
+            <li><Link to="/produtos?filter=Boné">Bonés</Link></li>
+            <li><Link to="/produtos?filter=Headphone">Headphones</Link></li>
+            <li><Link to="/produtos?filter=Tênis">Tênis</Link></li>
           </ul>
         </NavColumn>
 
@@ -167,7 +168,7 @@ const Footer = () => {
       </FooterBlack>
 
       <Hr />
-      
+
       <Copyright>© 2026 Digital College</Copyright>
     </FooterContainer>
   );
