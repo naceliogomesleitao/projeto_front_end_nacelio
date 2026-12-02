@@ -182,11 +182,22 @@ const CartDrawer = () => {
   const navigate = useNavigate();
 
   const handleCheckout = () => {
+    const newOrder = {
+      id: Math.floor(100000 + Math.random() * 900000), // Número de pedido de 6 dígitos
+      date: new Date().toLocaleDateString("pt-BR"),
+      status: "Produto em trânsito",
+      total: totalPrice,
+      items: cartItems,
+    };
+
+    const existingOrders = JSON.parse(localStorage.getItem("dripstore_orders") || "[]");
+    localStorage.setItem("dripstore_orders", JSON.stringify([newOrder, ...existingOrders]));
+
     setIsCartOpen(false);
-    alert("Pedido finalizado com sucesso! Obrigado por comprar na Drip Store.");
     clearCart();
-    navigate("/");
+    navigate("/meus-pedidos");
   };
+
 
   return (
     <>

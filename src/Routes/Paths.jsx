@@ -7,6 +7,7 @@ import ProductListingPage from "../Pages/ProductListingPage";
 import CategoriesPage from "../Pages/CategoriesPage";
 import RegisterPage from "../Pages/RegisterPage";
 import LoginPage from "../Pages/LoginPage";
+import OrdersPage from "../Pages/OrdersPage";
 import { CartProvider } from "../contexts/CartContext";
 import CartDrawer from "../components/CartDrawer";
 
@@ -24,6 +25,7 @@ const Paths = () => {
             <Route path="/produto/:id" element={<ProductViewPage />} />
             <Route path="/cadastrese" element={<RegisterPage />} />
             <Route path="/entrar" element={<LoginPage />} />
+            <Route path="/meus-pedidos" element={<OrdersPage />} />
           </Route>
           
           <Route path="*" element={<NotFound />} />
